@@ -775,13 +775,13 @@ document.addEventListener("DOMContentLoaded", () => {
     "booking-lapangan": {
       kicker: "FULLSTACK WEB APPLICATION / PRODUCTION",
       title: "Sport Court Booking Platform",
-      description: "Platform reservasi lapangan olahraga anti-bentrok online berbasis Laravel & Blade yang aktif live di Railway Cloud. Dilengkapi manajemen slot waktu real-time, database transaction, dan multi-role authorization.",
-      liveUrl: "https://booking-lapangan-production.up.railway.app/",
+      description: "Platform reservasi lapangan olahraga anti-bentrok online berbasis Laravel & Blade yang aktif live. Dilengkapi manajemen slot waktu real-time, database transaction, dan multi-role authorization.",
+      liveUrl: "https://format-deposits-generates-oxygen.trycloudflare.com/",
       stats: [
         ["PLATFORM", "Laravel & Blade"],
         ["DATABASE", "MySQL Relational"],
-        ["HOSTING", "Railway Cloud"],
-        ["STATUS", "Live on Railway"],
+        ["HOSTING", "Cloudflare Tunnel (Live)"],
+        ["STATUS", "Live Demo Active"],
       ],
       caseStudy: {
         problem: "Mencegah terjadinya race condition & double-booking saat dua user memesan lapangan dan jam yang sama pada detik yang bersamaan.",
@@ -1029,8 +1029,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return `
         <div class="modal-booking">
           <div class="modal-api-top">
-            <span>BOOKING PLATFORM · RAILWAY LIVE</span>
-            <span style="color:var(--lime)">● LIVE ON RAILWAY</span>
+            <span>BOOKING PLATFORM · LIVE DEMO</span>
+            <span style="color:var(--lime)">● LIVE DEMO ONLINE</span>
           </div>
           <div class="modal-booking-body">
             <div class="modal-booking-court-select">
@@ -1061,8 +1061,8 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
             </div>
             <div class="modal-booking-action">
-              <a href="https://booking-lapangan-production.up.railway.app/" target="_blank" rel="noopener noreferrer" class="button button-primary" style="width:100%; text-decoration:none;">
-                <span>Kunjungi Live Website di Railway</span><i>↗</i>
+              <a href="https://format-deposits-generates-oxygen.trycloudflare.com/" target="_blank" rel="noopener noreferrer" class="button button-primary" style="width:100%; text-decoration:none;">
+                <span>Kunjungi Live Demo Lapangan</span><i>↗</i>
               </a>
             </div>
           </div>
@@ -1895,8 +1895,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     projects: () => `
       <p class="term-line"><strong>🚀 Project Pilihan:</strong></p>
-      <p class="term-line">1. <span class="term-hl">Sport Court Booking Platform</span> — Live on Railway</p>
-      <p class="term-line term-dim">&nbsp;&nbsp;&nbsp;🔗 Link: <a href="https://booking-lapangan-production.up.railway.app/" target="_blank" style="color:var(--lime)">https://booking-lapangan-production.up.railway.app/</a></p>
+      <p class="term-line">1. <span class="term-hl">Sport Court Booking Platform</span> — Live Demo</p>
+      <p class="term-line term-dim">&nbsp;&nbsp;&nbsp;🔗 Link: <a href="https://format-deposits-generates-oxygen.trycloudflare.com/" target="_blank" style="color:var(--lime)">https://format-deposits-generates-oxygen.trycloudflare.com/</a></p>
       <p class="term-line">2. <span class="term-hl">Todo REST API</span> — Auth with Sanctum, Filtering & Search</p>`,
 
     api: () => `

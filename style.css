@@ -507,28 +507,29 @@ svg {
 }
 
 /* ==========================================================================
-   FLOATING BOTTOM-RIGHT 3D CHAPTER HUD (Clears center cards & Dev CLI left)
+   FLOATING BOTTOM-LEFT 3D CHAPTER HUD (Clears top headings & Dev CLI right)
 ========================================================================== */
 .chapter-hud {
   position: fixed;
-  top: 84px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 16px;
+  left: 20px;
+  top: auto;
+  transform: none;
   z-index: 190;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(11, 16, 23, 0.78);
-  border: 1px solid rgba(245, 184, 0, 0.32);
+  background: rgba(11, 16, 23, 0.84);
+  border: 1px solid rgba(245, 184, 0, 0.34);
   backdrop-filter: blur(14px);
   font: 600 0.64rem var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--text);
   pointer-events: none;
   white-space: nowrap;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
 }
 
 .hud-dot,
@@ -570,7 +571,7 @@ svg {
   min-height: 112vh;
   display: flex;
   align-items: center;
-  padding: 114px clamp(20px, 5vw, 72px) 92px;
+  padding: 92px clamp(20px, 5vw, 72px) 92px;
   background: transparent !important;
   pointer-events: none;
 }
@@ -596,9 +597,11 @@ svg {
 .story-card.iphone-frame {
   pointer-events: auto;
   position: relative;
-  width: min(100%, 308px);
-  padding: 9px;
-  border-radius: 46px;
+  width: 280px;
+  max-width: calc(100vw - 36px);
+  height: 584px;
+  padding: 8px;
+  border-radius: 48px;
   background: linear-gradient(145deg, #646058 0%, #242320 30%, #44423c 66%, #1f1e1b 100%);
   border: 0;
   backdrop-filter: none;
@@ -659,12 +662,13 @@ svg {
 
 .iphone-screen {
   position: relative;
-  border-radius: 38px;
+  height: 100%;
+  border-radius: 40px;
   background: rgba(10, 15, 22, 0.9);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 10px 15px 10px;
+  padding: 11px 14px 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -751,8 +755,47 @@ svg {
 }
 
 .iphone-body {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.iphone-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tighter vertical rhythm for longer About bio inside 584px iPhone screen */
+#about .story-title {
+  font-size: 1.12rem;
+  margin-bottom: 7px;
+}
+
+#about .story-copy {
+  font-size: 0.69rem;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+#about .story-quote {
+  margin: 4px 0 8px;
+  padding: 6px 9px;
+  font-size: 0.65rem;
+  line-height: 1.35;
+}
+
+#about .mini-counter-row {
+  margin-bottom: 6px;
+}
+
+#about .mini-counter-box {
+  padding: 6px 4px;
+}
+
+#about .story-actions {
+  padding-top: 8px;
 }
 
 .iphone-home-bar {
@@ -968,6 +1011,8 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .btn-yellow,
@@ -1061,12 +1106,21 @@ svg {
   color: #0b1017;
 }
 
+.showcase-panels {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .showcase-panel {
   display: none;
 }
 
 .showcase-panel.active {
-  display: block;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .tech-grid {
@@ -1124,6 +1178,7 @@ svg {
   border-radius: 13px;
   background: rgba(8, 12, 18, 0.72);
   border: 1px solid var(--glass-border);
+  margin-top: auto;
 }
 
 .github-user {
@@ -1300,12 +1355,14 @@ svg {
   justify-content: center;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 32px;
 }
 
 .contact-card.iphone-frame,
 .comments-card.iphone-frame {
-  width: min(100%, 336px);
+  width: 284px;
+  max-width: calc(100vw - 36px);
+  height: 592px;
 }
 
 .card-head-row {
@@ -1451,8 +1508,8 @@ svg {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
-  padding-top: 9px;
+  margin-top: auto;
+  padding-top: 10px;
   border-top: 1px solid var(--glass-border);
 }
 
@@ -1473,13 +1530,86 @@ svg {
   color: var(--yellow);
 }
 
+/* Public Comments Admin Controls (Restored sleek dark glass) */
+.comment-header-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.comment-badge {
+  font: 600 0.54rem var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+
+.comment-admin-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  line-height: 1;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.comment-admin-toggle:hover {
+  border-color: var(--yellow);
+  background: var(--yellow-soft);
+}
+
+.comment-admin-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(245, 184, 0, 0.12);
+  border: 1px solid var(--yellow);
+  margin-bottom: 8px;
+}
+
+.admin-badge {
+  display: block;
+  font: 700 0.56rem var(--font-mono);
+  color: var(--yellow);
+}
+
+.admin-bar-info small {
+  font-size: 0.62rem;
+  color: #e2e8f0;
+}
+
+.admin-bar-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.admin-btn-clear,
+.admin-btn-logout {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(11, 16, 23, 0.85);
+  color: var(--text);
+  font: 600 0.58rem var(--font-mono);
+}
+
 .comment-list {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  max-height: 168px;
+  max-height: none;
   overflow-y: auto;
-  margin-top: 8px;
+  margin-top: 10px;
   padding-right: 4px;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 184, 0, 0.45) transparent;
@@ -2554,7 +2684,10 @@ svg {
   .story-card.iphone-frame,
   .contact-card.iphone-frame,
   .comments-card.iphone-frame {
-    width: min(100%, 326px);
+    width: min(296px, calc(100vw - 36px));
+    height: auto;
+    min-height: 540px;
+    aspect-ratio: 76.7 / 159.9;
     transform: none !important;
   }
 
@@ -2596,9 +2729,10 @@ svg {
   .chapter-hud {
     font-size: 0.6rem;
     padding: 5px 12px;
-    top: 80px;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 14px;
+    left: 14px;
+    top: auto;
+    transform: none;
   }
 }
 

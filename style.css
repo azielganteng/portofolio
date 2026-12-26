@@ -590,53 +590,212 @@ svg {
   padding-bottom: 92px;
 }
 
-.story-card {
+/* ==========================================================================
+   IPHONE 15 PRO MAX TITANIUM FRAME MOCKUPS (Chapters 1–6)
+========================================================================== */
+.story-card.iphone-frame {
   pointer-events: auto;
-  width: min(100%, 485px);
-  padding: clamp(20px, 2.2vw, 28px);
-  border-radius: 24px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  width: min(100%, 308px);
+  padding: 9px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #646058 0%, #242320 30%, #44423c 66%, #1f1e1b 100%);
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 1px 4px rgba(255, 255, 255, 0.14),
+    0 0 0 1.5px rgba(8, 12, 18, 0.92),
+    0 30px 70px rgba(0, 0, 0, 0.64);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 
-.story-card-wide {
-  width: min(100%, 585px);
+/* Subtle metallic side hardware buttons */
+.story-card.iphone-frame::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 108px;
+  width: 3px;
+  height: 22px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #6d6960, #2f2d29);
+  box-shadow:
+    0 36px 0 0 #4d4a44,
+    0 72px 0 0 #4d4a44;
+  pointer-events: none;
+}
+
+.story-card.iphone-frame::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 146px;
+  width: 3px;
+  height: 56px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #6d6960, #2f2d29);
+  pointer-events: none;
+}
+
+/* Subtle 3D tilt facing the open 3D diorama */
+@media (min-width: 1025px) {
+  .chapter-left .story-card.iphone-frame {
+    transform: perspective(1100px) rotateY(6deg);
+  }
+  .chapter-right .story-card.iphone-frame {
+    transform: perspective(1100px) rotateY(-6deg);
+  }
+  .chapter-left .story-card.iphone-frame:hover,
+  .chapter-right .story-card.iphone-frame:hover {
+    transform: perspective(1100px) rotateY(0deg) translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+      0 0 0 1.5px rgba(245, 184, 0, 0.32),
+      0 36px 84px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.iphone-screen {
+  position: relative;
+  border-radius: 38px;
+  background: rgba(10, 15, 22, 0.9);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 15px 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+  padding: 0 2px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(248, 250, 252, 0.9);
+  user-select: none;
+}
+
+.iphone-time {
+  width: 42px;
+  letter-spacing: -0.01em;
+}
+
+.iphone-island {
+  position: relative;
+  width: 78px;
+  height: 21px;
+  border-radius: 999px;
+  background: #020407;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 7px;
+}
+
+.iphone-island i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a3c5c 0%, #090e18 65%);
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.iphone-signals {
+  width: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.iphone-bat {
+  position: relative;
+  width: 18px;
+  height: 9px;
+  border-radius: 2.5px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 1.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.iphone-bat::before {
+  content: "";
+  width: 82%;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.iphone-bat::after {
+  content: "";
+  position: absolute;
+  right: -2.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.iphone-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-home-bar {
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 12px auto 2px;
+  flex-shrink: 0;
 }
 
 /* Chapter Pill Kicker */
 .chapter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  font: 600 0.66rem var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 600 0.54rem var(--font-mono);
+  letter-spacing: 0.08em;
   color: #e2e8f0;
-  margin-bottom: 16px;
+  margin-bottom: 9px;
 }
 
 .chapter-pill > span {
   color: var(--yellow);
 }
 
-/* Bold Headline with Golden-Yellow Punchline (@santriman.id Signature) */
+/* Compact iOS-Scale Headline with Golden-Yellow Punchline */
 .story-title {
-  font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+  font-size: 1.22rem;
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
   color: var(--text);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .hero-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: 1.34rem;
 }
 
 .story-title > span {
@@ -648,10 +807,10 @@ svg {
 }
 
 .story-copy {
-  font-size: 0.88rem;
+  font-size: 0.74rem;
   color: #cbd5e1;
-  line-height: 1.56;
-  margin-bottom: 12px;
+  line-height: 1.5;
+  margin-bottom: 9px;
 }
 
 .story-copy strong {
@@ -660,44 +819,44 @@ svg {
 }
 
 .story-copy code {
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(245, 184, 0, 0.12);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(245, 184, 0, 0.14);
   color: var(--yellow);
-  font: 500 0.82rem var(--font-mono);
+  font: 500 0.67rem var(--font-mono);
 }
 
 /* Hero Profile Strip */
 .hero-profile-strip {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border-radius: 16px;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 13px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--glass-border);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .hero-profile-strip img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   object-fit: cover;
-  border: 2px solid var(--yellow);
+  border: 1.5px solid var(--yellow);
 }
 
 .hero-mini-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  font-size: 0.78rem;
+  gap: 11px;
+  font-size: 0.64rem;
   color: var(--muted);
 }
 
 .hero-mini-stats strong {
   display: block;
-  font-size: 0.98rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--yellow);
   line-height: 1.1;
@@ -705,12 +864,13 @@ svg {
 
 /* Quote */
 .story-quote {
-  margin: 14px 0 18px;
-  padding: 12px 16px;
-  border-left: 3px solid var(--yellow);
-  border-radius: 0 12px 12px 0;
+  margin: 6px 0 10px;
+  padding: 8px 10px;
+  border-left: 2.5px solid var(--yellow);
+  border-radius: 0 10px 10px 0;
   background: rgba(245, 184, 0, 0.07);
-  font-size: 0.88rem;
+  font-size: 0.7rem;
+  line-height: 1.42;
   font-style: italic;
   color: #f1f5f9;
 }
@@ -719,13 +879,13 @@ svg {
 .mini-counter-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
 .mini-counter-box {
-  padding: 12px;
-  border-radius: 14px;
+  padding: 8px 6px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--glass-border);
   text-align: center;
@@ -733,7 +893,7 @@ svg {
 
 .mini-counter-box strong {
   display: block;
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--yellow);
   line-height: 1.15;
@@ -744,8 +904,8 @@ svg {
 }
 
 .mini-counter-box span {
-  font: 500 0.64rem var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.52rem var(--font-mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -754,16 +914,16 @@ svg {
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 5px;
+  margin-bottom: 9px;
 }
 
 .chip-row span {
-  padding: 6px 12px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid var(--glass-border);
-  font-size: 0.74rem;
+  font-size: 0.62rem;
   font-weight: 600;
   color: #e2e8f0;
 }
@@ -771,21 +931,21 @@ svg {
 .live-endpoint-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 10px;
   background: rgba(8, 12, 18, 0.78);
   border: 1px solid var(--glass-border);
-  font: 500 0.74rem var(--font-mono);
-  margin-bottom: 20px;
+  font: 500 0.63rem var(--font-mono);
+  margin-bottom: 12px;
 }
 
 .live-endpoint-pill b {
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
   background: var(--yellow);
   color: #0b1017;
-  font-size: 0.66rem;
+  font-size: 0.56rem;
 }
 
 .live-endpoint-pill span {
@@ -800,13 +960,14 @@ svg {
   font-style: normal;
   color: #4ade80;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 /* Pill Buttons */
 .story-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 7px;
 }
 
 .btn-yellow,
@@ -814,12 +975,18 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
+  gap: 6px;
+  padding: 9px 14px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.72rem;
   font-weight: 700;
   transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.story-actions .btn-yellow,
+.story-actions .btn-glass {
+  flex: 1 1 auto;
+  white-space: nowrap;
 }
 
 .btn-yellow {
@@ -866,25 +1033,26 @@ svg {
 ========================================================================== */
 .showcase-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 5px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--glass-border);
-  margin-bottom: 18px;
+  margin-bottom: 11px;
 }
 
 .showcase-tab {
   flex: 1;
-  min-width: 100px;
-  padding: 9px 14px;
+  min-width: 0;
+  padding: 6px 6px;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.66rem;
   font-weight: 700;
+  white-space: nowrap;
   transition: all 0.25s var(--ease);
 }
 
@@ -904,20 +1072,20 @@ svg {
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
 .tech-card {
-  padding: 12px 10px;
-  border-radius: 14px;
+  padding: 7px 3px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
+  gap: 3px;
   transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
@@ -927,34 +1095,33 @@ svg {
 }
 
 .tech-icon {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--yellow-soft);
   color: var(--yellow);
-  font: 700 0.68rem var(--font-mono);
-  margin-bottom: 4px;
+  font: 700 0.56rem var(--font-mono);
+  margin-bottom: 2px;
 }
 
 .tech-card strong {
-  font-size: 0.82rem;
+  font-size: 0.62rem;
+  line-height: 1.1;
 }
 
 .tech-card small {
-  font-size: 0.66rem;
-  color: var(--muted);
+  display: none;
 }
 
 .github-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 14px 16px;
-  border-radius: 16px;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 13px;
   background: rgba(8, 12, 18, 0.72);
   border: 1px solid var(--glass-border);
 }
@@ -962,53 +1129,59 @@ svg {
 .github-user {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .github-avatar {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--yellow-soft);
   color: var(--yellow);
+  font-size: 0.85rem;
 }
 
 .github-user strong {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
 }
 
 .github-user span {
-  font-size: 0.72rem;
+  font-size: 0.6rem;
   color: var(--muted);
 }
 
 .github-badge {
-  padding: 8px 16px;
+  padding: 6px 11px;
   border-radius: 999px;
   background: var(--yellow);
   color: #0b1017;
-  font-size: 0.74rem;
+  font-size: 0.64rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .github-badge i {
   font-style: normal;
 }
 
-/* Certificates Grid */
+/* Certificates Grid (Compact horizontal iOS rows inside iPhone) */
 .certificate-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 7px;
 }
 
 .certificate-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   text-align: left;
-  padding: 10px;
-  border-radius: 14px;
+  padding: 8px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--glass-border);
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
@@ -1016,17 +1189,19 @@ svg {
 
 .certificate-card:hover {
   border-color: var(--yellow);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .certificate-image {
-  aspect-ratio: 4 / 3;
-  border-radius: 10px;
+  width: 58px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
   overflow: hidden;
   background: #0b1017;
   display: grid;
   place-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .certificate-image img {
@@ -1036,26 +1211,27 @@ svg {
 }
 
 .certificate-placeholder span {
-  font: 800 0.78rem var(--font-mono);
+  font: 800 0.52rem var(--font-mono);
   color: var(--yellow);
   text-align: center;
+  line-height: 1.1;
 }
 
 .certificate-info span {
   display: inline-block;
-  font: 600 0.58rem var(--font-mono);
+  font: 600 0.5rem var(--font-mono);
   color: var(--yellow);
-  margin-bottom: 3px;
+  margin-bottom: 1px;
 }
 
 .certificate-info h3 {
-  font-size: 0.8rem;
-  line-height: 1.25;
-  margin-bottom: 2px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  margin-bottom: 1px;
 }
 
 .certificate-info p {
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   color: var(--muted);
 }
 
@@ -1063,87 +1239,98 @@ svg {
 .mini-projects-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .mini-project-item {
-  padding: 16px;
-  border-radius: 16px;
+  padding: 11px 12px;
+  border-radius: 13px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .mini-proj-tag {
-  font: 600 0.62rem var(--font-mono);
+  font: 600 0.52rem var(--font-mono);
   color: var(--yellow);
 }
 
 .mini-project-item h3 {
-  font-size: 1rem;
-  margin: 2px 0 4px;
+  font-size: 0.84rem;
+  margin: 1px 0 2px;
 }
 
 .mini-project-item p {
-  font-size: 0.8rem;
+  font-size: 0.68rem;
+  line-height: 1.4;
   color: var(--muted);
 }
 
 .mini-proj-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* ==========================================================================
-   CHAPTER 6: CONTACT & PUBLIC COMMENTS OVER 3D PLAZA
+   CHAPTER 6: CONTACT & PUBLIC COMMENTS (Dual iPhone 15 Pro Max Mockups)
 ========================================================================== */
 .contact-wrap {
   pointer-events: auto;
-  width: min(100%, 1080px);
+  width: min(100%, 760px);
 }
 
 .contact-head {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
+}
+
+.contact-head .story-title {
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+}
+
+.contact-head .chapter-pill {
+  font-size: 0.6rem;
+  padding: 5px 12px;
 }
 
 .contact-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  align-items: start;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 28px;
 }
 
-.contact-card,
-.comments-card {
-  width: 100%;
+.contact-card.iphone-frame,
+.comments-card.iphone-frame {
+  width: min(100%, 336px);
 }
 
 .card-head-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding-bottom: 14px;
-  margin-bottom: 16px;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--glass-border);
 }
 
 .card-head-row > div {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 7px;
 }
 
 .card-num {
-  font: 700 0.72rem var(--font-mono);
+  font: 700 0.64rem var(--font-mono);
   color: var(--yellow);
 }
 
 .card-head-row h3 {
-  font-size: 1.18rem;
+  font-size: 0.96rem;
   font-weight: 800;
 }
 
@@ -1152,23 +1339,23 @@ svg {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 14px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
   background: rgba(8, 12, 18, 0.72);
   border: 1px solid var(--glass-border);
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .quick-email-label {
   display: block;
-  font: 600 0.58rem var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 600 0.5rem var(--font-mono);
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 .quick-email-text {
-  font: 600 0.8rem var(--font-mono);
+  font: 600 0.66rem var(--font-mono);
   color: var(--yellow);
   word-break: break-all;
 }
@@ -1176,12 +1363,12 @@ svg {
 .quick-copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
+  gap: 4px;
+  padding: 5px 9px;
   border-radius: 999px;
   border: 1px solid var(--glass-border-strong);
   background: rgba(255, 255, 255, 0.06);
-  font: 600 0.68rem var(--font-mono);
+  font: 600 0.58rem var(--font-mono);
   flex-shrink: 0;
 }
 
@@ -1197,17 +1384,17 @@ svg {
 .comment-form {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 8px;
 }
 
 .contact-form label {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .contact-form label span {
-  font: 600 0.66rem var(--font-mono);
+  font: 600 0.56rem var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1216,7 +1403,18 @@ svg {
 .contact-form input,
 .contact-form textarea,
 .comment-form input,
-.comment-form textarea,
+.comment-form textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(8, 12, 18, 0.78);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  outline: none;
+  font-size: 0.75rem;
+  transition: border-color 0.2s var(--ease);
+}
+
 .cv-input-group input,
 .cv-input-group textarea,
 .admin-auth-form input {
@@ -1243,8 +1441,8 @@ svg {
 
 .form-status,
 .comment-status {
-  font: 600 0.74rem var(--font-mono);
-  min-height: 16px;
+  font: 600 0.64rem var(--font-mono);
+  min-height: 12px;
 }
 
 .contact-socials {
@@ -1252,98 +1450,36 @@ svg {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 9px;
   border-top: 1px solid var(--glass-border);
 }
 
 .contact-socials > span {
-  font: 600 0.62rem var(--font-mono);
-  letter-spacing: 0.14em;
+  font: 600 0.54rem var(--font-mono);
+  letter-spacing: 0.12em;
   color: var(--muted);
 }
 
 .contact-socials > div {
   display: flex;
-  gap: 14px;
+  gap: 10px;
 }
 
 .contact-socials a {
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--yellow);
-}
-
-/* Public Comments */
-.comment-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.comment-badge {
-  font: 600 0.58rem var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--yellow);
-}
-
-.comment-admin-toggle {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.06);
-  display: grid;
-  place-items: center;
-  font-size: 0.8rem;
-}
-
-.comment-admin-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(245, 184, 0, 0.12);
-  border: 1px solid var(--yellow);
-  margin-bottom: 12px;
-}
-
-.admin-badge {
-  display: block;
-  font: 700 0.62rem var(--font-mono);
-  color: var(--yellow);
-}
-
-.admin-bar-info small {
-  font-size: 0.7rem;
-  color: #e2e8f0;
-}
-
-.admin-bar-actions {
-  display: flex;
-  gap: 6px;
-}
-
-.admin-btn-clear,
-.admin-btn-logout {
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--glass-border-strong);
-  background: rgba(11, 16, 23, 0.8);
-  font: 600 0.64rem var(--font-mono);
 }
 
 .comment-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 250px;
+  gap: 7px;
+  max-height: 168px;
   overflow-y: auto;
-  margin-top: 12px;
+  margin-top: 8px;
   padding-right: 4px;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 184, 0, 0.45) transparent;
@@ -2415,12 +2551,18 @@ svg {
     padding-top: 26vh;
   }
 
-  .story-card,
-  .story-card-wide {
-    width: min(100%, 560px);
+  .story-card.iphone-frame,
+  .contact-card.iphone-frame,
+  .comments-card.iphone-frame {
+    width: min(100%, 326px);
+    transform: none !important;
   }
 
-  .contact-layout,
+  .contact-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
   #pmodalTabOverview.active,
   .api-tester-grid {
     grid-template-columns: 1fr;

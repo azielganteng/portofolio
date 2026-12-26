@@ -506,7 +506,7 @@
       ctx.fillText("BOOK SLOT · 200 OK", w / 2, h - 60);
     }, 512, 768);
     const sportPhone = makeFloatingPhone(sportTex, 1.05);
-    sportPhone.position.set(-1.3, 3.65, 1.9);
+    sportPhone.position.set(1.6, 3.6, 1.8);
     sportPhone.rotation.set(-0.08, -0.32, 0.04);
     station3.add(sportPhone);
     station3.rotation.y = -0.25;

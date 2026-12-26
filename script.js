@@ -2075,4 +2075,188 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  /* =====================================================
+     GOMORE EDITORIAL: ADAPTIVE HEADER & RETICLE CURSOR
+  ====================================================== */
+  const lightSections = $$(".section-light");
+
+  const updateSurfaceTheme = Motion.rafThrottle(() => {
+    const headerMid = 34;
+    const isHeaderOverLight = lightSections.some((sec) => {
+      const r = sec.getBoundingClientRect();
+      return r.top <= headerMid && r.bottom >= headerMid;
+    });
+    header?.classList.toggle("is-over-light", isHeaderOverLight);
+  });
+
+  updateSurfaceTheme();
+  window.addEventListener("scroll", updateSurfaceTheme, { passive: true });
+  window.addEventListener("resize", updateSurfaceTheme, { passive: true });
+
+  if (supportsMouse && !reduceMotion && cursorDot && cursorRing) {
+    window.addEventListener("mousemove", Motion.rafThrottle((e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const overLight = Boolean(el && el.closest(".section-light") && !el.closest(".project-modal.is-open, .certificate-modal.is-open, .terminal-modal.is-open, .admin-auth-modal.is-open"));
+      cursorDot.classList.toggle("is-over-light", overLight);
+      cursorRing.classList.toggle("is-over-light", overLight);
+    }), { passive: true });
+  }
+
+  /* =====================================================
+     GOMORE EDITORIAL: SUBTLE 3D ARCHITECTURAL CANVAS
+  ====================================================== */
+  const archCanvas = $("#arch3dCanvas");
+  if (archCanvas && !reduceMotion) {
+    const ctx = archCanvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let targetMx = 0;
+    let targetMy = 0;
+    let mx = 0;
+    let my = 0;
+    let scrollFactor = 0;
+    let time = 0;
+
+    const resizeCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      archCanvas.width = Math.floor(width * dpr);
+      archCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    window.addEventListener("mousemove", (e) => {
+      targetMx = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMy = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    window.addEventListener("scroll", () => {
+      scrollFactor = window.scrollY * 0.0006;
+    }, { passive: true });
+
+    // Create 3 architectural 3D wireframe prisms
+    const makeBox = (cx, cy, cz, sx, sy, sz) => {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const verts = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
+      ];
+      const edges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [4, 5], [5, 6], [6, 7], [7, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7],
+      ];
+      return { verts, edges };
+    };
+
+    const structures = [
+      makeBox(0, 0, 0, 260, 340, 180),
+      makeBox(-190, 40, -120, 140, 240, 120),
+      makeBox(210, -50, -90, 160, 210, 140),
+    ];
+
+    // Warm golden ambient particles in 3D space
+    const particles = Array.from({ length: 42 }, () => ({
+      x: (Math.random() - 0.5) * 900,
+      y: (Math.random() - 0.5) * 650,
+      z: (Math.random() - 0.5) * 600,
+      r: Math.random() * 1.6 + 0.6,
+      s: Math.random() * 0.4 + 0.2,
+    }));
+
+    const project = (x, y, z, rotY, rotX) => {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const fov = 720;
+      const depth = z2 + 680;
+      if (depth < 80) return null;
+      const scale = fov / depth;
+      return {
+        x: width * 0.52 + x1 * scale,
+        y: height * 0.48 + y2 * scale,
+        scale,
+      };
+    };
+
+    const drawArch3D = () => {
+      if (!document.hidden) {
+        time += 0.004;
+        mx = Motion.lerp(mx, targetMx, 0.05);
+        my = Motion.lerp(my, targetMy, 0.05);
+
+        ctx.clearRect(0, 0, width, height);
+
+        const rotY = time * 0.55 + mx * 0.24 + scrollFactor * 1.4;
+        const rotX = -0.18 + my * 0.14;
+
+        // Perspective architectural floor grid
+        ctx.strokeStyle = "rgba(244, 241, 234, 0.08)";
+        ctx.lineWidth = 1;
+        const gridY = 230;
+        for (let i = -5; i <= 5; i++) {
+          const a = project(i * 110, gridY, -450, rotY * 0.45, rotX);
+          const b = project(i * 110, gridY, 450, rotY * 0.45, rotX);
+          if (a && b) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+          const c = project(-550, gridY, i * 90, rotY * 0.45, rotX);
+          const d = project(550, gridY, i * 90, rotY * 0.45, rotX);
+          if (c && d) {
+            ctx.beginPath();
+            ctx.moveTo(c.x, c.y);
+            ctx.lineTo(d.x, d.y);
+            ctx.stroke();
+          }
+        }
+
+        // Architectural 3D Wireframe Monoliths
+        structures.forEach((box, idx) => {
+          ctx.strokeStyle = idx === 0
+            ? "rgba(224, 173, 99, 0.28)"
+            : "rgba(244, 241, 234, 0.13)";
+          ctx.lineWidth = idx === 0 ? 1.25 : 0.9;
+          const pts = box.verts.map(([vx, vy, vz]) => project(vx, vy, vz, rotY + idx * 0.12, rotX));
+          box.edges.forEach(([i, j]) => {
+            if (pts[i] && pts[j]) {
+              ctx.beginPath();
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[j].x, pts[j].y);
+              ctx.stroke();
+            }
+          });
+        });
+
+        // Subtle golden light dust motes
+        particles.forEach((p) => {
+          p.y -= p.s * 0.35;
+          if (p.y < -340) p.y = 340;
+          const pt = project(p.x, p.y, p.z, rotY * 0.6, rotX);
+          if (!pt) return;
+          ctx.fillStyle = `rgba(224, 173, 99, ${Math.min(0.42, pt.scale * 0.28)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, p.r * pt.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      requestAnimationFrame(drawArch3D);
+    };
+
+    requestAnimationFrame(drawArch3D);
+  }
 });

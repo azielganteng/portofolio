@@ -707,7 +707,7 @@ document.addEventListener("DOMContentLoaded", () => {
             success: true,
             token_type: "Bearer",
             access_token: "1|3f9a72b8c0e14d5e9f8a2b1c4d7e0f9a",
-            user: { id: 1, name: "Muhammad Aziel", email: "aziel@dev.local", role: "developer" }
+            user: { id: 1, name: "Muhammad Aziel Akbar Santoso", email: "aziel@dev.local", role: "developer" }
           }
         }
       ],
@@ -1844,7 +1844,7 @@ document.addEventListener("DOMContentLoaded", () => {
     help: () => `
       <table class="term-table">
         <tr><td class="cmd-name">help</td><td>Menampilkan daftar perintah terminal</td></tr>
-        <tr><td class="cmd-name">about</td><td>Informasi singkat profil Muhammad Aziel</td></tr>
+        <tr><td class="cmd-name">about</td><td>Informasi singkat profil Muhammad Aziel Akbar Santoso</td></tr>
         <tr><td class="cmd-name">skills</td><td>Daftar keahlian teknis (Laravel, PHP, MySQL, API)</td></tr>
         <tr><td class="cmd-name">projects</td><td>Ringkasan project pilihan & live demo link</td></tr>
         <tr><td class="cmd-name">api</td><td>Simulasi request API internal (cURL /api/v1/health)</td></tr>
@@ -1881,7 +1881,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="term-line" style="color:var(--lime);">HTTP/1.1 200 OK (Latency: 28ms)</p>
       <pre style="margin:4px 0; font-family:inherit; color:#e2e8f0;"><code>{
   "status": "UP",
-  "developer": "Muhammad Aziel",
+  "developer": "Muhammad Aziel Akbar Santoso",
   "engine": "Laravel 11.x / PHP 8.2",
   "database": "MySQL Connected",
   "environment": "production"

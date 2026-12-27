@@ -218,27 +218,36 @@
       return phone;
     };
 
-    const makePortraitCard = (imgPath, labelText) => {
+    const makePortraitCard = (imgPath, line1, line2) => {
       const group = new THREE.Group();
-      group.add(new THREE.Mesh(new THREE.BoxGeometry(2.45, 3.05, 0.14), matMidSlate));
-      const goldBorder = new THREE.Mesh(new THREE.BoxGeometry(2.53, 3.13, 0.08), matYellow);
+      group.add(new THREE.Mesh(new THREE.BoxGeometry(2.55, 3.28, 0.14), matMidSlate));
+      const goldBorder = new THREE.Mesh(new THREE.BoxGeometry(2.65, 3.38, 0.08), matYellow);
       goldBorder.position.z = -0.02;
       group.add(goldBorder);
       const imgTex = textureLoader.load(imgPath);
-      const photo = new THREE.Mesh(new THREE.PlaneGeometry(2.18, 2.38), new THREE.MeshBasicMaterial({ map: imgTex }));
-      photo.position.set(0, 0.18, 0.075);
+      const photo = new THREE.Mesh(new THREE.PlaneGeometry(2.26, 2.42), new THREE.MeshBasicMaterial({ map: imgTex }));
+      photo.position.set(0, 0.27, 0.075);
       group.add(photo);
       const capTex = makeCanvasTexture((ctx, w, h) => {
         ctx.fillStyle = "#0b1118";
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = "#f5b800";
-        ctx.font = "700 28px 'IBM Plex Mono', monospace";
+        ctx.strokeStyle = "rgba(245, 184, 0, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(2, 2, w - 4, h - 4);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(labelText, w / 2, h / 2);
-      }, 420, 64);
-      const cap = new THREE.Mesh(new THREE.PlaneGeometry(2.18, 0.34), new THREE.MeshBasicMaterial({ map: capTex }));
-      cap.position.set(0, -1.2, 0.075);
+        ctx.fillStyle = "#f5b800";
+        const f1 = line1.length > 18 ? 27 : 34;
+        ctx.font = `800 ${f1}px 'IBM Plex Mono', monospace`;
+        ctx.fillText(line1, w / 2, line2 ? h * 0.34 : h * 0.52);
+        if (line2) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "700 24px 'IBM Plex Mono', monospace";
+          ctx.fillText(line2, w / 2, h * 0.7);
+        }
+      }, 512, 108);
+      const cap = new THREE.Mesh(new THREE.PlaneGeometry(2.26, 0.5), new THREE.MeshBasicMaterial({ map: capTex }));
+      cap.position.set(0, -1.22, 0.075);
       group.add(cap);
       return group;
     };
@@ -575,13 +584,138 @@
     const s1Sign = makeSignBoard("AZIEL.DEV", "BACKEND STUDIO · 2026", 4.6, 1.15);
     s1Sign.position.set(0.2, 6.45, 2.35);
     station1.add(s1Sign);
-    const s1Portrait = makePortraitCard("assets/images/foto1.jpeg", "MUHAMMAD AZIEL");
-    s1Portrait.position.set(-4.35, 3.35, 3.65);
-    s1Portrait.rotation.y = -0.34;
+    const s1Portrait = makePortraitCard("assets/images/foto1.jpeg", "MUHAMMAD AZIEL", "AKBAR SANTOSO");
+    s1Portrait.position.set(-2.7, 3.35, 3.7);
+    s1Portrait.rotation.y = -0.22;
     station1.add(s1Portrait);
     station1.rotation.y = -0.26;
     scene.add(station1);
+    station1.updateMatrixWorld(true);
     addWarmLight(5.8, 3.8, 2.2, 0xffad33, 3.4, 24);
+
+    // VIP Red Carpet + 3D Celebrity Paparazzi / Fan Crowd taking flash photos
+    const p1World = new THREE.Vector3();
+    s1Portrait.getWorldPosition(p1World);
+
+    const carpetGrp = new THREE.Group();
+    const carpetMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.88 });
+    const carpetBody = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.04, 3.1), carpetMat);
+    carpetGrp.add(carpetBody);
+    [-1.82, 1.82].forEach((bx) => {
+      const border = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 3.12), matYellow);
+      border.position.x = bx;
+      carpetGrp.add(border);
+    });
+    carpetGrp.position.set(p1World.x + 1.15, 0.15, p1World.z + 2.45);
+    carpetGrp.rotation.y = -0.35;
+    scene.add(carpetGrp);
+
+    const matPhoneScreen = new THREE.MeshBasicMaterial({ color: 0xbae6fd });
+    const matFlashCore = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+    const matFlashHalo = () => new THREE.MeshBasicMaterial({ color: 0xfff3b0, transparent: true, opacity: 0, depthWrite: false });
+
+    const makeFanPhotographer = (shirtHex, pantsHex, skinHex, hairHex, isDslr) => {
+      const grp = new THREE.Group();
+      const matShirt = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.78 });
+      const matPants = new THREE.MeshStandardMaterial({ color: pantsHex, roughness: 0.85 });
+      const matSkin = new THREE.MeshStandardMaterial({ color: skinHex, roughness: 0.7 });
+      const matHair = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.9 });
+      const matShoe = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+
+      // Head + hair
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), matSkin);
+      head.position.y = 1.48;
+      grp.add(head);
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), matHair);
+      hair.position.y = 1.52;
+      grp.add(hair);
+
+      // Torso
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.24), matShirt);
+      torso.position.y = 1.02;
+      grp.add(torso);
+
+      // Standing legs
+      [-0.11, 0.11].forEach((lx) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.64, 0.16), matPants);
+        leg.position.set(lx, 0.4, 0);
+        grp.add(leg);
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.24), matShoe);
+        shoe.position.set(lx, 0.05, 0.04);
+        grp.add(shoe);
+      });
+
+      // Raised photographer arms pivot (holding camera/phone aimed at +Z portrait)
+      const armsPivot = new THREE.Group();
+      armsPivot.position.set(0, 1.26, 0.08);
+      [-0.24, 0.24].forEach((ax) => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, 0.46), matShirt);
+        arm.position.set(ax, 0.06, 0.22);
+        arm.rotation.x = -0.22;
+        armsPivot.add(arm);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), matSkin);
+        hand.position.set(ax * 0.65, 0.13, 0.44);
+        armsPivot.add(hand);
+      });
+
+      if (isDslr) {
+        const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.19, 0.18), matBumper);
+        camBody.position.set(0, 0.18, 0.48);
+        armsPivot.add(camBody);
+        const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.18, 12), matTire);
+        lens.rotation.x = Math.PI / 2;
+        lens.position.set(0, 0.18, 0.62);
+        armsPivot.add(lens);
+      } else {
+        const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.3, 0.035), matBumper);
+        phoneBody.position.set(0, 0.2, 0.47);
+        phoneBody.rotation.x = -0.22;
+        armsPivot.add(phoneBody);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.25), matPhoneScreen);
+        screen.position.set(0, 0.2, 0.45);
+        screen.rotation.set(0.22, Math.PI, 0);
+        armsPivot.add(screen);
+      }
+
+      // Flash starburst meshes right at lens front
+      const flashCore = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), matFlashCore());
+      flashCore.position.set(0, 0.22, isDslr ? 0.72 : 0.56);
+      armsPivot.add(flashCore);
+
+      const flashHalo = new THREE.Mesh(new THREE.SphereGeometry(0.46, 10, 10), matFlashHalo());
+      flashHalo.position.set(0, 0.22, isDslr ? 0.72 : 0.56);
+      armsPivot.add(flashHalo);
+
+      armsPivot.rotation.x = -0.35;
+      grp.add(armsPivot);
+
+      return { grp, armsPivot, flashCore, flashHalo };
+    };
+
+    const paparazzi = [];
+    const s1FanSpecs = [
+      [3.75, 5.15, 0xf5b800, 0x1e293b, 0xf1c27d, 0x1c1917, true],
+      [4.55, 5.95, 0xe2e8f0, 0x0f172a, 0xe0ac69, 0x292524, false],
+      [5.45, 6.25, 0xf43f5e, 0x334155, 0xffdbac, 0x3f2a1d, true],
+      [6.35, 5.75, 0x38bdf8, 0x1e3a8a, 0xc68642, 0x09090b, false],
+      [6.95, 4.9, 0x10b981, 0x1f2937, 0xf1c27d, 0x18181b, true],
+    ];
+    s1FanSpecs.forEach(([fx, fz, sh, pa, sk, ha, dslr], idx) => {
+      const fan = makeFanPhotographer(sh, pa, sk, ha, dslr);
+      fan.grp.position.set(fx, 0.14, fz);
+      fan.grp.lookAt(p1World.x, 1.3, p1World.z);
+      scene.add(fan.grp);
+      paparazzi.push({
+        ...fan,
+        group: 1,
+        phase: idx * 0.37,
+        freq: 0.42 + (idx % 3) * 0.11,
+      });
+    });
+
+    const s1FlashLight = new THREE.PointLight(0xffffff, 0, 14, 1.6);
+    s1FlashLight.position.set(p1World.x + 0.4, 2.7, p1World.z + 1.8);
+    scene.add(s1FlashLight);
 
     // Station 2: Humma HQ + Concentric Zone Rings A-D (LEFT)
     const station2 = new THREE.Group();
@@ -605,7 +739,7 @@
     const s2Sign = makeSignBoard("HUMMA HQ", "BACKEND INTERN · PKL", 4.4, 1.05);
     s2Sign.position.set(-0.2, 9.35, 1.9);
     station2.add(s2Sign);
-    const s2Portrait = makePortraitCard("assets/images/foto2.jpeg", "BACKEND INTERN");
+    const s2Portrait = makePortraitCard("assets/images/foto2.jpeg", "MUHAMMAD AZIEL AKBAR SANTOSO", "BACKEND INTERN · HUMMA");
     s2Portrait.position.set(2.95, 3.6, 2.35);
     s2Portrait.rotation.y = 0.35;
     station2.add(s2Portrait);
@@ -635,7 +769,33 @@
     });
     station2.rotation.y = 0.28;
     scene.add(station2);
+    station2.updateMatrixWorld(true);
     addWarmLight(-6.0, 5.2, -19.5, 0xffb340, 3.0, 26);
+
+    // 3 Fan photographers snapping Station 2 portrait (cleanly on left sidewalk)
+    const p2World = new THREE.Vector3();
+    s2Portrait.getWorldPosition(p2World);
+    const s2FanSpecs = [
+      [Math.min(-3.85, p2World.x + 0.9), p2World.z + 2.5, 0xa78bfa, 0x1e293b, 0xf1c27d, 0x18181b, false],
+      [Math.min(-4.55, p2World.x - 0.1), p2World.z + 3.0, 0xf5b800, 0x0f172a, 0xe0ac69, 0x292524, true],
+      [Math.min(-5.35, p2World.x - 1.0), p2World.z + 2.6, 0xf8fafc, 0x334155, 0xc68642, 0x09090b, false],
+    ];
+    s2FanSpecs.forEach(([fx, fz, sh, pa, sk, ha, dslr], idx) => {
+      const fan = makeFanPhotographer(sh, pa, sk, ha, dslr);
+      fan.grp.position.set(fx, 0.14, fz);
+      fan.grp.lookAt(p2World.x, 1.3, p2World.z);
+      scene.add(fan.grp);
+      paparazzi.push({
+        ...fan,
+        group: 2,
+        phase: idx * 0.43 + 0.15,
+        freq: 0.45 + (idx % 2) * 0.14,
+      });
+    });
+
+    const s2FlashLight = new THREE.PointLight(0xffffff, 0, 14, 1.6);
+    s2FlashLight.position.set(p2World.x - 0.2, 2.8, p2World.z + 1.8);
+    scene.add(s2FlashLight);
 
     // Station 3: SportField 3D Arena + Phone (RIGHT)
     const station3 = new THREE.Group();
@@ -909,6 +1069,29 @@
           ped.rightArm.rotation.x = swing * 0.42;
           ped.grp.position.y = 0.14 + Math.abs(swing) * 0.04;
         });
+        // Paparazzi crowd excitement + camera flash bursts lighting up Aziel's portraits
+        let maxFlash1 = 0;
+        let maxFlash2 = 0;
+        paparazzi.forEach((fan) => {
+          fan.grp.position.y = 0.14 + Math.abs(Math.sin(t * 2.4 + fan.phase * 10)) * 0.035;
+          fan.armsPivot.rotation.x = -0.35 + Math.sin(t * 1.6 + fan.phase * 6) * 0.06;
+          const cycle = (t * fan.freq + fan.phase) % 1;
+          let burst = 0;
+          if (cycle < 0.06) {
+            burst = Math.sin((cycle / 0.06) * Math.PI);
+          } else if (cycle > 0.11 && cycle < 0.155) {
+            burst = Math.sin(((cycle - 0.11) / 0.045) * Math.PI) * 0.72;
+          }
+          fan.flashCore.material.opacity = burst;
+          fan.flashHalo.material.opacity = burst * 0.58;
+          const sc = 0.65 + burst * 1.5;
+          fan.flashHalo.scale.setScalar(sc);
+          if (fan.group === 1 && burst > maxFlash1) maxFlash1 = burst;
+          if (fan.group === 2 && burst > maxFlash2) maxFlash2 = burst;
+        });
+        s1FlashLight.intensity = maxFlash1 * 4.8;
+        s2FlashLight.intensity = maxFlash2 * 4.2;
+
         stars.rotation.y = Math.sin(t * 0.05) * 0.04;
       }
 
@@ -1244,7 +1427,7 @@
         ctx.closePath();
         ctx.fill();
         drawSign(0, -210, "AZIEL.DEV", "BACKEND STUDIO · 2026");
-        drawPortrait(-165, -45 + Math.sin(t * 1.6) * 8, img1, "MUHAMMAD AZIEL");
+        drawPortrait(-165, -45 + Math.sin(t * 1.6) * 8, img1, "MUHAMMAD AZIEL AKBAR SANTOSO");
       });
 
       // Station 2: Humma HQ + Pulsing Concentric Zone Rings A-D (LEFT)

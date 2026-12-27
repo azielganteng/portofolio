@@ -340,21 +340,214 @@
     const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfcd34d, size: 0.24, transparent: true, opacity: 0.72 }));
     scene.add(stars);
 
-    // Moving courier packets
-    const packets = [];
-    for (let i = 0; i < 6; i++) {
-      const laneX = i % 2 === 0 ? -1.55 : 1.55;
-      const dir = i % 2 === 0 ? -1 : 1;
+    // Realistic stylized 3D cars with spinning wheels, windows, headlights & taillights
+    const matTire = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.92, metalness: 0.08 });
+    const matRim = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.24, metalness: 0.85 });
+    const matCarGlass = new THREE.MeshStandardMaterial({ color: 0x0f1b2d, roughness: 0.12, metalness: 0.65 });
+    const matBumper = new THREE.MeshStandardMaterial({ color: 0x1e2530, roughness: 0.62 });
+    const matHeadlight = new THREE.MeshBasicMaterial({ color: 0xfff3c4 });
+    const matTaillight = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+    const matHeadBeam = new THREE.MeshBasicMaterial({
+      color: 0xffe8a3,
+      transparent: true,
+      opacity: 0.13,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    const makeCar = (bodyHex) => {
       const grp = new THREE.Group();
-      const ch = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 1.25), matYellow);
-      ch.position.y = 0.35;
-      grp.add(ch);
-      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.08), matWarmBulb);
-      hl.position.set(0, 0.36, 0.64 * dir);
-      grp.add(hl);
-      grp.position.set(laneX, 0, -110 + i * 22);
+      const matBody = new THREE.MeshStandardMaterial({
+        color: bodyHex,
+        roughness: 0.28,
+        metalness: 0.45,
+      });
+
+      // Lower chassis body
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.44, 3.05), matBody);
+      chassis.position.y = 0.46;
+      grp.add(chassis);
+
+      // Front & rear bumpers
+      const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(1.46, 0.18, 0.22), matBumper);
+      frontBumper.position.set(0, 0.34, 1.52);
+      grp.add(frontBumper);
+      const rearBumper = frontBumper.clone();
+      rearBumper.position.z = -1.52;
+      grp.add(rearBumper);
+
+      // Upper cabin / roof
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.42, 1.48), matBody);
+      cabin.position.set(0, 0.86, -0.14);
+      grp.add(cabin);
+
+      // Side tinted window wrap band
+      const sideWindows = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.28, 1.3), matCarGlass);
+      sideWindows.position.set(0, 0.85, -0.14);
+      grp.add(sideWindows);
+
+      // Angled front windshield & rear glass
+      const frontGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.38), matCarGlass);
+      frontGlass.position.set(0, 0.85, 0.62);
+      frontGlass.rotation.x = -0.24;
+      grp.add(frontGlass);
+
+      const rearGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.36), matCarGlass);
+      rearGlass.position.set(0, 0.85, -0.9);
+      rearGlass.rotation.x = 0.24;
+      rearGlass.rotation.y = Math.PI;
+      grp.add(rearGlass);
+
+      // Side mirrors
+      [-0.76, 0.76].forEach((mx) => {
+        const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.14), matBody);
+        mirror.position.set(mx, 0.72, 0.52);
+        grp.add(mirror);
+      });
+
+      // 4 Rotating wheels with rubber tires, alloy rims & visible spokes
+      const wheels = [];
+      [[-0.72, 0.92], [0.72, 0.92], [-0.72, -0.92], [0.72, -0.92]].forEach(([wx, wz]) => {
+        const wheel = new THREE.Group();
+        wheel.position.set(wx, 0.28, wz);
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.22, 14), matTire);
+        tire.rotation.z = Math.PI / 2;
+        wheel.add(tire);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.24, 10), matRim);
+        rim.rotation.z = Math.PI / 2;
+        wheel.add(rim);
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.22, 0.05), matBumper);
+        wheel.add(spoke);
+        grp.add(wheel);
+        wheels.push(wheel);
+      });
+
+      // Dual headlights + ground headlight beam pools
+      [-0.46, 0.46].forEach((lx) => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.13, 0.08), matHeadlight);
+        hl.position.set(lx, 0.49, 1.54);
+        grp.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.08), matTaillight);
+        tl.position.set(lx, 0.49, -1.54);
+        grp.add(tl);
+      });
+
+      const beam = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 2.7), matHeadBeam);
+      beam.rotation.x = -Math.PI / 2;
+      beam.position.set(0, 0.04, 2.9);
+      grp.add(beam);
+
+      // Subtle red rear glow strip
+      const tailBar = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.04, 0.06), matTaillight);
+      tailBar.position.set(0, 0.49, -1.55);
+      grp.add(tailBar);
+
+      return { grp, wheels };
+    };
+
+    const carPalette = [0xf5b800, 0xe2e8f0, 0xdc2626, 0x38bdf8, 0x94a3b8, 0xf97316, 0x10b981, 0xf8fafc];
+    const cars = [];
+    for (let i = 0; i < 8; i++) {
+      const dir = i % 2 === 0 ? -1 : 1;
+      const laneX = dir === -1 ? -1.72 : 1.72;
+      const { grp, wheels } = makeCar(carPalette[i % carPalette.length]);
+      grp.rotation.y = dir === -1 ? Math.PI : 0;
+      grp.position.set(laneX, 0, -108 + i * 15.5);
       scene.add(grp);
-      packets.push({ grp, dir, speed: 6 + (i % 3) * 1.8 });
+      cars.push({ grp, wheels, dir, speed: 6.4 + (i % 4) * 0.85 });
+    }
+
+    // Articulated 3D walking pedestrians along both sidewalks
+    const makePedestrian = (shirtHex, pantsHex, skinHex, hairHex, hasBag) => {
+      const grp = new THREE.Group();
+      const matShirt = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.78 });
+      const matPants = new THREE.MeshStandardMaterial({ color: pantsHex, roughness: 0.85 });
+      const matSkin = new THREE.MeshStandardMaterial({ color: skinHex, roughness: 0.7 });
+      const matHair = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.9 });
+      const matShoe = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+
+      // Head + hair cap
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), matSkin);
+      head.position.y = 1.48;
+      grp.add(head);
+
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.58),
+        matHair
+      );
+      hair.position.y = 1.52;
+      grp.add(hair);
+
+      // Torso / jacket
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.24), matShirt);
+      torso.position.y = 1.02;
+      grp.add(torso);
+
+      if (hasBag) {
+        const bag = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.14), matBumper);
+        bag.position.set(0, 1.02, -0.18);
+        grp.add(bag);
+      }
+
+      // Articulated arms (shoulder pivots)
+      const makeArm = (x) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(x, 1.24, 0);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.46, 0.13), matShirt);
+        arm.position.y = -0.22;
+        pivot.add(arm);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), matSkin);
+        hand.position.y = -0.46;
+        pivot.add(hand);
+        grp.add(pivot);
+        return pivot;
+      };
+      const leftArm = makeArm(-0.28);
+      const rightArm = makeArm(0.28);
+
+      // Articulated legs (hip pivots)
+      const makeLeg = (x) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(x, 0.72, 0);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.62, 0.16), matPants);
+        leg.position.y = -0.31;
+        pivot.add(leg);
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.25), matShoe);
+        shoe.position.set(0, -0.63, 0.045);
+        pivot.add(shoe);
+        grp.add(pivot);
+        return pivot;
+      };
+      const leftLeg = makeLeg(-0.11);
+      const rightLeg = makeLeg(0.11);
+
+      return { grp, leftArm, rightArm, leftLeg, rightLeg };
+    };
+
+    const pedOutfits = [
+      [0xf5b800, 0x1e293b, 0xf1c27d, 0x1c1917],
+      [0x38bdf8, 0x0f172a, 0xe0ac69, 0x292524],
+      [0xf43f5e, 0x334155, 0xffdbac, 0x3f2a1d],
+      [0xe2e8f0, 0x1e3a8a, 0xc68642, 0x09090b],
+      [0x10b981, 0x1f2937, 0xf1c27d, 0x18181b],
+      [0xa78bfa, 0x1e293b, 0xe0ac69, 0x27272a],
+    ];
+    const pedestrians = [];
+    for (let i = 0; i < 12; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const dir = (i % 4 < 2) ? 1 : -1;
+      const [shirt, pants, skin, hair] = pedOutfits[i % pedOutfits.length];
+      const ped = makePedestrian(shirt, pants, skin, hair, i % 3 === 0);
+      ped.grp.rotation.y = dir === -1 ? Math.PI : 0;
+      const walkX = side * 4.95 + (dir === 1 ? 0.22 : -0.22);
+      ped.grp.position.set(walkX, 0.14, -104 + i * 10);
+      scene.add(ped.grp);
+      pedestrians.push({
+        ...ped,
+        dir,
+        speed: 1.35 + (i % 4) * 0.22,
+        phase: i * 1.15,
+      });
     }
 
     // Station 1: Aziel Studio (RIGHT)
@@ -696,10 +889,25 @@
           sc.mesh.position.set(Math.cos(sc.angle) * sc.radius, sc.yOff + Math.sin(t * 1.4 + sc.angle) * 0.18, Math.sin(sc.angle) * sc.radius);
           sc.mesh.rotation.y = -sc.angle;
         });
-        packets.forEach((p) => {
-          p.grp.position.z += p.dir * p.speed * dt;
-          if (p.dir < 0 && p.grp.position.z < -114) p.grp.position.z = 12;
-          if (p.dir > 0 && p.grp.position.z > 12) p.grp.position.z = -114;
+        cars.forEach((car) => {
+          car.grp.position.z += car.dir * car.speed * dt;
+          if (car.dir < 0 && car.grp.position.z < -116) car.grp.position.z = 16;
+          if (car.dir > 0 && car.grp.position.z > 16) car.grp.position.z = -116;
+          car.wheels.forEach((w) => {
+            w.rotation.x += car.speed * dt * 2.6;
+          });
+        });
+        pedestrians.forEach((ped) => {
+          ped.grp.position.z += ped.dir * ped.speed * dt;
+          if (ped.dir < 0 && ped.grp.position.z < -112) ped.grp.position.z = 12;
+          if (ped.dir > 0 && ped.grp.position.z > 12) ped.grp.position.z = -112;
+          const stride = t * (ped.speed * 3.8) + ped.phase;
+          const swing = Math.sin(stride);
+          ped.leftLeg.rotation.x = swing * 0.55;
+          ped.rightLeg.rotation.x = -swing * 0.55;
+          ped.leftArm.rotation.x = -swing * 0.42;
+          ped.rightArm.rotation.x = swing * 0.42;
+          ped.grp.position.y = 0.14 + Math.abs(swing) * 0.04;
         });
         stars.rotation.y = Math.sin(t * 0.05) * 0.04;
       }

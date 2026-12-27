@@ -2052,4 +2052,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  /* =====================================================
+     REAL-TIME IPHONE 15 PRO MAX STATUS BAR CLOCK
+  ====================================================== */
+  const iphoneTimeNodes = $$(".iphone-time");
+  if (iphoneTimeNodes.length) {
+    const updateIphoneClock = () => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const formatted = `${hh}:${mm}`;
+      iphoneTimeNodes.forEach((el) => {
+        if (el.textContent !== formatted) el.textContent = formatted;
+      });
+    };
+    updateIphoneClock();
+    window.setInterval(updateIphoneClock, 1000);
+  }
 });
